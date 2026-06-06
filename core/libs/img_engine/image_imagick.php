@@ -40,7 +40,7 @@ class image_imagick {
     }
     
     function supportType(){
-        return array('jpg','jpeg','gif','png','bmp');
+        return array('jpg','jpeg','gif','png','bmp','webp');
     }
     
     /**
@@ -53,6 +53,7 @@ class image_imagick {
         elseif( $this->image_type == 'GIF' ) return 'gif';
         elseif( $this->image_type == 'PNG' ) return 'png';
         elseif( $this->image_type == 'BMP' ) return 'bmp';
+        elseif( $this->image_type == 'WEBP' ) return 'webp';
     }
 
     /**
@@ -89,6 +90,9 @@ class image_imagick {
             echo $this->image->getImageBlob();
         } elseif( $image_type == 'BMP' ) {
             header('Content-type: image/bmp');
+            echo $this->image->getImageBlob();
+        } elseif( $image_type == 'WEBP' ) {
+            header('Content-type: image/webp');
             echo $this->image->getImageBlob();
         }
     }

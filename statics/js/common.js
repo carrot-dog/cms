@@ -523,3 +523,287 @@ $(function(){
         }
     );
 });
+
+// 标签编辑功能
+var tag_edit_mode = false;
+var original_tags_str = '';
+var album_id = 0;
+
+function enable_tag_edit(){
+    console.log('enable_tag_edit called');
+    if(tag_edit_mode) return;
+    tag_edit_mode = true;
+    
+    var albumEl = document.getElementById('album_id');
+    var tagsEl = document.getElementById('original_tags');
+    
+    console.log('album_id element:', albumEl);
+    console.log('original_tags element:', tagsEl);
+    
+    album_id = albumEl ? albumEl.value : 0;
+    original_tags_str = tagsEl ? tagsEl.value : '';
+    
+    console.log('album_id:', album_id);
+    console.log('original_tags_str:', original_tags_str);
+    
+    var tags = original_tags_str ? original_tags_str.split(/[,\s，]+/).filter(function(t){ return t.trim() !== ''; }) : [];
+    console.log('parsed tags:', tags);
+    
+    var tags_display = document.getElementById('tags_display');
+    var edit_btn = document.getElementById('edit_tags_btn');
+    var done_btn = document.getElementById('done_tags_btn');
+    var editor = document.getElementById('tags_editor');
+    
+    console.log('tags_display:', tags_display);
+    console.log('edit_btn:', edit_btn);
+    console.log('done_btn:', done_btn);
+    console.log('editor:', editor);
+    
+    if(tags_display) tags_display.style.display = 'none';
+    if(edit_btn) edit_btn.style.display = 'none';
+    if(done_btn) done_btn.style.display = 'inline-block';
+    
+    if(editor){
+        editor.innerHTML = '';
+        editor.style.display = 'inline-block';
+        
+        // 创建标签容器
+        var tags_container = document.createElement('div');
+        tags_container.id = 'tags_container';
+        tags_container.style.display = 'inline-block';
+        tags_container.style.verticalAlign = 'middle';
+        
+        for(var i = 0; i < tags.length; i++){
+            tags_container.appendChild(create_tag_element(tags[i]));
+        }
+        
+        editor.appendChild(tags_container);
+        
+        // 创建批量输入区域
+        var batch_input_area = document.createElement('div');
+        batch_input_area.id = 'batch_input_area';
+        batch_input_area.style.display = 'inline-block';
+        batch_input_area.style.marginLeft = '10px';
+        batch_input_area.style.verticalAlign = 'middle';
+        
+        var batch_input = document.createElement('input');
+        batch_input.type = 'text';
+        batch_input.id = 'batch_tags_input';
+        batch_input.className = 'tag_input batch_input';
+        batch_input.placeholder = '输入多个标签，用逗号分隔';
+        batch_input.style.width = '180px';
+        batch_input.style.display = 'inline-block';
+        
+        var add_btn = document.createElement('button');
+        add_btn.textContent = '+';
+        add_btn.className = 'tag_add_batch_btn';
+        add_btn.style.display = 'inline-block';
+        add_btn.style.marginLeft = '5px';
+        add_btn.style.padding = '3px 10px';
+        add_btn.style.background = '#2a6a9a';
+        add_btn.style.border = '1px solid #3a8aba';
+        add_btn.style.borderRadius = '3px';
+        add_btn.style.color = '#9cf';
+        add_btn.style.cursor = 'pointer';
+        add_btn.style.fontSize = '14px';
+        add_btn.onclick = function(){
+            add_batch_tags();
+        };
+        
+        batch_input_area.appendChild(batch_input);
+        batch_input_area.appendChild(add_btn);
+        editor.appendChild(batch_input_area);
+        
+        // 绑定回车事件
+        batch_input.addEventListener('keypress', function(e){
+            if(e.keyCode === 13 || e.which === 13){
+                e.preventDefault();
+                add_batch_tags();
+            }
+        });
+        
+        console.log('editor children count:', editor.children.length);
+    }
+}
+
+function create_tag_element(text){
+    console.log('create_tag_element:', text);
+    var span = document.createElement('span');
+    span.className = 'tag_editable';
+    span.style.display = 'inline-block';
+    
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'tag_input';
+    input.value = text;
+    input.placeholder = '输入标签...';
+    input.style.display = 'inline-block';
+    
+    span.appendChild(input);
+    
+    if(text !== ''){
+        var remove_btn = document.createElement('span');
+        remove_btn.className = 'tag_remove';
+        remove_btn.title = '删除标签';
+        remove_btn.innerHTML = '&times;';
+        remove_btn.style.display = 'inline-block';
+        remove_btn.onclick = function(){ remove_tag(this); };
+        span.appendChild(remove_btn);
+    }
+    
+    (function(inp){
+        inp.addEventListener('keypress', function(e){
+            if(e.keyCode === 13 || e.which === 13){
+                e.preventDefault();
+                handle_input_confirm(this);
+            }
+        });
+        
+        inp.addEventListener('blur', function(){
+            setTimeout(function(){
+                handle_input_confirm(inp);
+            }, 200);
+        });
+    })(input);
+    
+    return span;
+}
+
+function add_batch_tags(){
+    var input = document.getElementById('batch_tags_input');
+    if(!input) return;
+    
+    var text = input.value.trim();
+    if(text === '') return;
+    
+    var new_tags = text.split(/[,\s，]+/).filter(function(t){ return t.trim() !== ''; });
+    var container = document.getElementById('tags_container');
+    if(!container) return;
+    
+    // 检查重复
+    var existing_tags = [];
+    var tag_spans = container.querySelectorAll('.tag_editable');
+    for(var i = 0; i < tag_spans.length; i++){
+        var inp = tag_spans[i].querySelector('.tag_input');
+        if(inp){
+            existing_tags.push(inp.value.trim());
+        }
+    }
+    
+    for(var j = 0; j < new_tags.length; j++){
+        var tag = new_tags[j].trim();
+        if(existing_tags.indexOf(tag) === -1){
+            container.appendChild(create_tag_element(tag));
+            existing_tags.push(tag);
+        }
+    }
+    
+    input.value = '';
+    input.focus();
+}
+
+function handle_input_confirm(input_el){
+    if(!tag_edit_mode) return;
+    
+    var val = $(input_el).val().trim();
+    var all_spans = $('#tags_editor .tag_editable');
+    var last_span = all_spans.last()[0];
+    
+    if(val === ''){
+        if(input_el.parentNode !== last_span){
+            $(input_el.parentNode).fadeOut(200, function(){
+                $(this).remove();
+            });
+        }
+        return;
+    }
+    
+    if(input_el.parentNode === last_span){
+        all_spans = $('#tags_editor .tag_editable');
+        last_span = all_spans.last()[0];
+        var last_input = last_span.querySelector('.tag_input');
+        var last_val = last_input ? last_input.value.trim() : '';
+        
+        if(last_val !== '' && last_val === val){
+            return;
+        }
+        
+        if(last_val !== ''){
+            if(!last_span.querySelector('.tag_remove')){
+                var remove_btn = document.createElement('span');
+                remove_btn.className = 'tag_remove';
+                remove_btn.title = '删除标签';
+                remove_btn.innerHTML = '&times;';
+                remove_btn.onclick = function(){ remove_tag(this); };
+                last_span.appendChild(remove_btn);
+            }
+            $('#tags_editor').append(create_tag_element(''));
+        }
+    }
+}
+
+function remove_tag(el){
+    $(el.parentNode).fadeOut(200, function(){
+        $(this).remove();
+    });
+}
+
+function save_tags(){
+    if(!tag_edit_mode) return;
+    
+    var tags = [];
+    var inputs = document.querySelectorAll('#tags_editor .tag_input');
+    for(var i = 0; i < inputs.length; i++){
+        var val = inputs[i].value.trim();
+        if(val !== ''){
+            if(tags.indexOf(val) === -1){
+                tags.push(val);
+            }
+        }
+    }
+    
+    var tags_str = tags.join(' ');
+    
+    $.ajax({
+        url: '?ctl=albums&act=save_tags_public&id=' + album_id,
+        type: 'POST',
+        data: { tags: tags_str },
+        dataType: 'json',
+        success: function(data){
+            if(data.ret){
+                update_tags_display(tags);
+            }else{
+                alert(data.msg || '保存标签失败');
+            }
+            tag_edit_mode = false;
+        },
+        error: function(){
+            alert('网络错误，请稍后重试');
+            tag_edit_mode = false;
+        }
+    });
+}
+
+function update_tags_display(tags){
+    var display = $('#tags_display');
+    display.html('');
+    
+    for(var i = 0; i < tags.length; i++){
+        var a = document.createElement('a');
+        a.href = '?ctl=albums&tag=' + encodeURIComponent(tags[i]);
+        a.className = 'tag_label';
+        a.textContent = tags[i];
+        display.append(a);
+    }
+    
+    if(tags.length === 0){
+        display.html('');
+    }
+    
+    $('#original_tags').val(tags.join(' '));
+    
+    display.show();
+    $('#tags_editor').hide();
+    $('#edit_tags_btn').show();
+    $('#done_tags_btn').hide();
+}

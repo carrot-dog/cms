@@ -200,10 +200,8 @@ class exif_cla{
                     $new_img_info[$k] = (isset($infos["GPSLongitudeRef"])?$infos["GPSLongitudeRef"].' ':'').dgreeToNum($dgree);
                     break;
                 case 'GPSLatitudeRef':
-                    continue;
                     break;
                 case 'GPSLongitudeRef':
-                    continue;
                     break;
                 default:
                     $new_img_info[$k] = $info;

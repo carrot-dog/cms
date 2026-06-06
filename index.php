@@ -20,7 +20,7 @@ define('CTLDIR',COREDIR.'ctls'.DIRECTORY_SEPARATOR);
 define('MODELDIR',COREDIR.'models'.DIRECTORY_SEPARATOR);
 define('DATADIR',ROOTDIR.'data'.DIRECTORY_SEPARATOR);
 define('PLUGINDIR',ROOTDIR.'plugins'.DIRECTORY_SEPARATOR);
-define('MAGIC_GPC',get_magic_quotes_gpc());
+define('MAGIC_GPC', function_exists('get_magic_quotes_gpc') ? get_magic_quotes_gpc() : 0);
 
 if(!file_exists(ROOTDIR.'conf'.DIRECTORY_SEPARATOR.'config.php')){
     header('Location: ./install/');

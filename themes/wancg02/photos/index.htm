@@ -1,0 +1,180 @@
+{template block/header}
+<div id="bodywrap">
+    <!-- 内容简介（相册信息） -->
+    {php $first_photo_id = (isset($photos[0]['id']) ? $photos[0]['id'] : 0);}
+    <div class="wancg_intro">
+        <div class="intro_top">
+            <div class="intro_cover">
+                {if $album_info['cover_id']}
+                    {mp:photo action="load" id=$album_info['cover_id'] return=cover}
+                    <a href="{link ctl=photos act=slide aid=$album_info['id']}">
+                        <img src="{img $cover['thumb']}" alt="{$album_info['name']}" />
+                    </a>
+                    {/mp}
+                {else}
+                    <a href="{link ctl=photos act=slide aid=$album_info['id']}"><img src="{$base_path}statics/img/nophoto.gif" alt="{$album_info['name']}" /></a>
+                {/if}
+            </div>
+            <div class="intro_meta">
+                <h1 class="intro_title">{$album_info['name']}</h1>
+                <div class="intro_stat">
+                    <span>圖片數：{$album_info['photos_num']}</span>
+                    <span class="pipe">|</span>
+                    <span>建立：{echo date('Y-m-d',$album_info['create_time'])}</span>
+                </div>
+                <div class="intro_actions">
+                    {if $album_info['photos_num']>0}
+                        <a class="btn_read" href="{link ctl=photos act=slide aid=$album_info['id']}">開始閱讀</a>
+                    {else}
+                        <a class="btn_read disabled" href="javascript:void(0)">暫無內容</a>
+                    {/if}
+                </div>
+                <div class="intro_tags">
+                    標籤：
+                    <span id="tags_display">
+                    {if $album_info['tags_list']}
+                    {loop $album_info['tags_list'] $tv}
+                        <a href="{link ctl=albums tag=$tv}" class="tag_label">{$tv}</a>
+                    {/loop}
+                    {/if}
+                    </span>
+                    <span id="tags_editor" style="display:none;">
+                    </span>
+                    <a href="javascript:void(0)" class="tag_label tag_add_btn" id="edit_tags_btn" onclick="enable_tag_edit()">+標籤</a>
+                    <a href="javascript:void(0)" class="tag_label tag_done_btn" id="done_tags_btn" style="display:none;" onclick="save_tags()">完成</a>
+                </div>
+                <input type="hidden" id="album_id" value="{$album_info['id']}" />
+                <input type="hidden" id="original_tags" value="{$album_info['tags']}" />
+                <div class="intro_expand">
+                    {if $album_info['photos_num']>0}
+                        <a class="btn_expand" href="{link ctl=photos act=slide aid=$album_info['id']}">展開閱讀</a>
+                    {else}
+                        <span class="btn_expand disabled">暫無內容</span>
+                    {/if}
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <!-- 内容正文（图片列表） -->
+    <!--{if $photos}-->
+    <div class="filter">
+		<form id="photo_search" action="{link ctl=photos act=search}" method="post">
+        <div class="search f_right ml10">
+             <input type="hidden" name="album_id" value="{$album_info['id']}" />
+             <input type="text" name="sname" value="{$search['name']}" placeholder="{lang search_photos}" />
+             <button type="submit" name="submit"></button>
+        </div>
+		<div class="f_right mt5">
+             <label><input type="checkbox" name="searchtype" value="album" checked="checked" /> {lang current_album}</label>
+        </div>
+		</form>
+        <div class="display_setting f_left">
+            {$photo_col_menu}
+        </div>
+	</div>
+    <!--{/if}-->
+    <!--{if $loggedin && $photos}-->
+    <div class="admin_bar">
+        <div class="f_left">
+            <label><input type="checkbox" value="1" onclick="Madmin.check_all('.selitem',this.checked)" />{lang sel_all}</label> <span class="i_trash_sp sprite"></span> <a href="javascript:void(0)" onclick="Madmin.checked_action('.selitem','{link ctl=photos act=confirm_delete_batch}');">{lang delete_selected}</a> <span class="i_move_sp sprite"></span> <a href="javascript:void(0)" onclick="Madmin.checked_action('.selitem','{link ctl=photos act=move_batch}');">{lang move_selected}</a>
+            {$photo_multi_opt}
+        </div>
+        <div class="f_right">
+            <div class="bigbutton"><a href="{link ctl=upload act=multi aid=$album_info['id']}"><span>{lang upload_new_photo}</span></a></div>
+        </div>
+    </div>
+    <!--{/if}-->
+    {$photo_sidebar}
+    <table class="layout">
+        <tr>
+            <td class="left">
+                <div class="mainbody">
+                    <!--{if $photos}-->
+                    <div class="innercol grid">
+                        <div class="gallary_wrap">
+                            <!--{loop $photos $k $v}-->
+                            <div class="gallary_item">
+                                <div class="item">
+                                    <div class="pic_box">
+                                        <table>
+                                            <tr>
+                                                <td>
+                                                    {$v['img_thumb']}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        
+                                    </div>
+                                    <!--{if $loggedin}-->
+                                    <div class="pic_ctl">
+                                        <ul class="btns">
+                                            <li><a href="javascript:void(0)" onclick="Mui.box.show('{link ctl=photos act=confirm_delete id=$v['id']}',true);" title="{lang move_to_trash}"><span class="i_littletrash sprite"></span></a></li>
+                                            <li><a href="javascript:void(0)" onclick="Mui.box.show('{link ctl=photos act=modify id=$v['id']}',true);" title="{lang modify}"><span class="i_edit sprite"></span></a></li>
+                                            <li><a href="javascript:void(0)" onclick="Mui.box.show('{link ctl=albums act=update_cover pic_id=$v['id']}');" title="{lang set_cover}"><span class="i_cover sprite"></span></a></li>
+                                            <li><a href="javascript:void(0)" onclick="Mui.box.show('{link ctl=photos act=rotate id=$v['id']}',true);" title="{lang rotate_image}"><span class="i_rotate sprite"></span></a></li>
+                                            <li><a href="javascript:void(0)" onclick="Mui.box.show('{link ctl=photos act=move id=$v['id']}',true);" title="{lang move_photo}"><span class="i_moveto sprite"></span></a></li>
+                                            <li><a href="javascript:void(0)" onclick="Mui.box.show('{link ctl=photos act=reupload id=$v['id']}',true);" title="{lang reupload_photo}"><span class="i_reupload sprite"></span></a></li>
+                                            <!--{$v['photo_control_icons']}-->
+                                        </ul>
+                                    </div>
+                                    <!--{/if}-->
+                                </div>
+                                <div class="info">
+                                    <div class="title">
+                                    <!--{if $loggedin}--><input class="selitem" type="checkbox" name="sel_id[{$v['id']}]" value="1" /><span class="name"><a nid="{$v['id']}" title="{lang click_to_rename}" href="javascript:void(0)" onclick="Madmin.rename(this,'{link ctl=photos act=rename id=$v['id']}')">{$v['name']}</a></span>
+                                    <!--{else}-->
+                                    <span class="name"><a href="{link ctl=photos act=view id=$v['id']}">{$v['name']}</a></span>
+                                    <!--{/if}-->
+                                    </div>
+                                    <div class="info_col">
+                                        <p class="gray">{lang view_nums|`$v['hits']`} ,
+                                        {if $show_takentime && $v['taken_time']}
+                                        {lang in_taken_time}{echo date('Y-m-d',$v['taken_time'])}
+                                        {else}
+                                        {lang in_upload_time}{echo date('Y-m-d',$v['create_time'])}
+                                        {/if}</p>
+                                        <p><!--{if $v['comments_num'] && $enable_comment}--><a href="{link ctl=photos act=view id=$v['id']}#comments">{lang comments_num|`$v['comments_num']`}</a><!--{/if}--> <!--{if $v['is_cover']}--><span class="cover">{lang cover}</span><!--{/if}-->&nbsp;</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--{/loop}-->
+                            <div class="clear"></div>
+                        </div>
+                        <div class="paginator">
+                            {$pagestr}
+                        </div>
+                    </div>
+                    <!--{else}-->
+                        <div class="no_data_info">
+                            <!--{if $is_search}-->
+                            <div class="pic no_photo_search png"></div>
+                            <div class="data_msg">
+                                <div>{lang no_photo_search_notice}</div >
+                                <div class="button"><a href="{link ctl=photos act=index aid=$album_info['id']}">{lang all_photo_this_album}</a></div>
+                            </div>
+                            <div class="clear"></div>
+                            <!--{else}-->
+                            <div class="pic no_picture png"></div>
+                            <div class="data_msg">
+                                
+                                <!--{if $loggedin}-->
+                                <div>{lang no_photo_notice}</div >
+                                <div class="button"><div class="bigbutton"><a href="{link ctl=upload act=multi aid=$album_info['id']}"><span>{lang upload_new_photo}</span></a></div></div>
+                                <!--{else}-->
+                                <div>{lang no_photo_notice_notlogin}</div >
+                                <div class="button"><a href="{link ctl=albums}">{lang view_all_album}</a></div>
+                                <!--{/if}-->
+                            </div>
+                            <!--{/if}-->
+                            
+                            <div class="clear"></div>
+                        </div>
+                    <!--{/if}-->
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+{template block/footer}

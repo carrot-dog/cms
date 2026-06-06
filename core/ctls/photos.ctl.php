@@ -9,7 +9,7 @@ class photos_ctl extends pagecore{
     }
     
     function _sort_setting(){
-        return array(lang('upload_time') => 'tu',lang('taken_time') => 'tt',lang('hits')=>'h',lang('comments_nums')=>'c',lang('photo_name')=>'n');
+        return array(lang('upload_time') => 'tu',lang('taken_time') => 'tt',lang('hits')=>'h',lang('comments_nums')=>'c',lang('photo_name')=>'n',lang('photo_index')=>'idx');
     }
     
     function index(){
@@ -40,7 +40,7 @@ class photos_ctl extends pagecore{
         $pageurl = site_link('photos','index',$par);
 
         $sort_setting = $this->_sort_setting();
-        list($sort,$sort_list) =  get_sort_list($sort_setting,'photo','tu_desc');
+        list($sort,$sort_list) =  get_sort_list($sort_setting,'photo','idx_asc');
         list($pageset,$page_setting_str) = get_page_setting('photo');
         
         $page = $this->getGet('page',1);

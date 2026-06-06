@@ -169,6 +169,7 @@ $language = array(
 'hits'                             => '瀏覽數',
 'comments_nums'                    => '評論數',
 'photo_name'                       => '照片名',
+'photo_index'                      => '圖片序號',
 'album_not_exists'                 => '您要訪問的相冊不存在！ ',
 'view_type'                        => '瀏覽模式',
 'flat_mode'                        => '平鋪模式',

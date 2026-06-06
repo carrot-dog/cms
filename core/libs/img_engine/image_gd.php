@@ -41,7 +41,19 @@ class image_gd {
             $this->image = @imagecreatefromgif($filename);
         } elseif( $this->image_type == IMAGETYPE_PNG ) {
             $this->image = @imagecreatefrompng($filename);
-        }else{
+        } elseif( $this->image_type == IMAGETYPE_WEBP ) {
+            if (function_exists('imagecreatefromwebp')) {
+                $this->image = @imagecreatefromwebp($filename);
+            } else {
+                return false;
+            }
+        } elseif( $this->image_type == IMAGETYPE_BMP ) {
+            if (function_exists('imagecreatefrombmp')) {
+                $this->image = @imagecreatefrombmp($filename);
+            } else {
+                return false;
+            }
+        } else {
             return false;
         }
         if(function_exists("imagecopyresampled") && function_exists("imagecreatetruecolor") && $this->image_type != IMAGETYPE_GIF){
@@ -54,7 +66,14 @@ class image_gd {
     }
     
     function supportType(){
-        return array('jpg','jpeg','gif','png');
+        $types = array('jpg','jpeg','gif','png');
+        if (function_exists('imagecreatefromwebp')) {
+            $types[] = 'webp';
+        }
+        if (function_exists('imagecreatefrombmp')) {
+            $types[] = 'bmp';
+        }
+        return $types;
     }
     
     function setQuality($q){
@@ -70,6 +89,8 @@ class image_gd {
         if( $this->image_type == IMAGETYPE_JPEG ) return 'jpg';
         elseif( $this->image_type == IMAGETYPE_GIF ) return 'gif';
         elseif( $this->image_type == IMAGETYPE_PNG ) return 'png';
+        elseif( $this->image_type == IMAGETYPE_WEBP ) return 'webp';
+        elseif( $this->image_type == IMAGETYPE_BMP ) return 'bmp';
     }
 
     /**
@@ -87,8 +108,19 @@ class image_gd {
             imagegif($this->image,$filename);
         } elseif( $image_type == IMAGETYPE_PNG ) {
             imagepng($this->image,$filename);
+        } elseif( $image_type == IMAGETYPE_WEBP ) {
+            if (function_exists('imagewebp')) {
+                imagewebp($this->image,$filename,$this->image_quality);
+            } else {
+                imagejpeg($this->image,$filename,$this->image_quality);
+            }
+        } elseif( $image_type == IMAGETYPE_BMP ) {
+            if (function_exists('imagebmp')) {
+                imagebmp($this->image,$filename);
+            } else {
+                imagejpeg($this->image,$filename,$this->image_quality);
+            }
         }
-
     }
     
     /**
@@ -108,6 +140,20 @@ class image_gd {
         } elseif( $image_type == IMAGETYPE_PNG ) {
             header('Content-type: image/png');
             imagepng($this->image);
+        } elseif( $image_type == IMAGETYPE_WEBP ) {
+            header('Content-type: image/webp');
+            if (function_exists('imagewebp')) {
+                imagewebp($this->image,NULL,$this->image_quality);
+            } else {
+                imagejpeg($this->image,NULL,$this->image_quality);
+            }
+        } elseif( $image_type == IMAGETYPE_BMP ) {
+            header('Content-type: image/bmp');
+            if (function_exists('imagebmp')) {
+                imagebmp($this->image);
+            } else {
+                imagejpeg($this->image,NULL,$this->image_quality);
+            }
         }
     }
 

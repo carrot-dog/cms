@@ -40,9 +40,10 @@ class albums_ctl extends pagecore{
         
         //get page setting
         list($pageset,$page_setting_str) = get_page_setting('album');
+        $pageset = 30; // 每页30条（5列×6行）
         //get sort setting
-        $sort_setting = array(lang('create_time') => 'ct',lang('upload_time') => 'ut',lang('photo_nums') => 'p');
-        list($sort,$sort_list) =  get_sort_list($sort_setting,'album','ct_desc');
+        $sort_setting = array(lang('create_time') => 'ct',lang('upload_time') => 'ut',lang('photo_nums') => 'p',lang('aid') => 'id');
+        list($sort,$sort_list_str) =  get_sort_list($sort_setting,'album','id_desc');
         
         $this->mdl_album->set_pageset($pageset);
         $albums = $this->mdl_album->get_all($page,$search,$sort);
@@ -355,6 +356,32 @@ class albums_ctl extends pagecore{
         }else{
             form_ajax_failed('text',lang('modify_tags_failed'));
         }
+        return;
+    }
+    
+    function save_tags_public(){
+        $id = intval($this->getGet('id'));
+        $tags = safe_convert($this->getPost('tags'));
+        
+        if($id <= 0){
+            $ret = array('ret'=>false,'msg'=>'相册ID无效');
+            $json =& loader::lib('json');
+            echo $json->encode($ret);
+            return;
+        }
+        
+        if( $this->mdl_album->update($id,array('tags'=>$tags)) ){
+            $tag_mdl =& loader::model('tag');
+            $tag_mdl->save_tags($id,$tags,1);
+            
+            $this->plugin->trigger('modified_album_tags',$id);
+            $ret = array('ret'=>true,'msg'=>'标签已更新');
+        }else{
+            $ret = array('ret'=>false,'msg'=>'更新标签失败');
+        }
+        
+        $json =& loader::lib('json');
+        echo $json->encode($ret);
         return;
     }
     function modify_desc_inline(){

@@ -46,6 +46,19 @@ $(function() {
     var uploader = $('#muilti_uploader').pluploadQueue();
     var usubmited = 0;
     if(uploader){
+        // 按文件名自然排序（例如 2.jpg 排在 10.jpg 前）
+        var __collator = (window.Intl && Intl.Collator) ? new Intl.Collator(undefined, {numeric:true, sensitivity:'base'}) : null;
+        function __cmpName(a,b){
+            if(__collator){ return __collator.compare(a,b); }
+            a = (a||'').toLowerCase(); b = (b||'').toLowerCase();
+            return a < b ? -1 : (a > b ? 1 : 0);
+        }
+        uploader.bind('FilesAdded', function(up) {
+            // 仅在未开始上传时重排队列
+            if(up.state === plupload.STARTED){ return; }
+            up.files.sort(function(f1,f2){ return __cmpName(f1.name, f2.name); });
+            up.trigger('QueueChanged');
+        });
         uploader.bind('UploadProgress', function() {
             if (uploader.total.uploaded == uploader.files.length && usubmited == 0){
                 usubmited = 1;

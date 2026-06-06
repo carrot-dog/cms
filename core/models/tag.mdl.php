@@ -47,8 +47,8 @@ class tag_mdl extends modelfactory{
     }
     
     function add_obj_tag($tag_id,$obj_id){
-        $this->db->insert("#@tag_rel",array('tag_id'=>$tag_id,'rel_id'=>$obj_id));
-        return $this->db->query();
+        $this->db->query("INSERT IGNORE INTO ".$this->db->stripTpre('#@tag_rel')." (`tag_id`,`rel_id`) VALUES (".intval($tag_id).",".intval($obj_id).")");
+        return true;
     }
     
     function add_tags($tag_names,$obj_id,$type){

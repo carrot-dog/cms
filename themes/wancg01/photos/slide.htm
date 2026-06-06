@@ -1,0 +1,375 @@
+{template block/mini_header}
+<style type="text/css">
+body{
+    background:#0b0b0b;
+    color:#ddd;
+}
+/* 自适应模式 - 保持图片原始比例 */
+.wancg_slide.mode_fit .wancg_img{
+    width:40%;
+    max-width:100%;
+    height:auto;
+    display:block;
+    object-fit: contain; /* 保持比例 */
+    margin:0 auto;
+}
+.wancg_slide.mode_fit .wancg_page{
+    width:40%;
+    margin:0 auto;
+}
+/* 双页模式下的自适应 */
+.wancg_slide.mode_double.mode_fit .wancg_page{
+    width:50%;
+}
+.wancg_slide.mode_double.mode_fit .wancg_img{
+    width:100%;
+    height:auto;
+}
+/* 保持原有样式 */
+.wancg_slide{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+}
+.wancg_slide_toolbar{
+    position:fixed;
+    top:0px;
+    left:50%;
+    transform:translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 1300px;
+    height:44px;
+    padding:0 10px;
+    border-radius:999px;
+    background:rgba(35,35,35,0.92);
+    backdrop-filter: blur(6px);
+    z-index:999;
+}
+.wancg_slide_toolbar .tb_btn{
+    float:left;
+    height:32px;
+    line-height:32px;
+    margin:6px 6px 0 0;
+    padding:0 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.10);
+    color:#fff;
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:600;
+}
+.wancg_slide_toolbar .tb_btn:hover{
+    background:rgba(255,255,255,0.10);
+}
+.wancg_slide_toolbar .tb_btn.active{
+    background:rgba(255,255,255,0.18);
+}
+.wancg_slide_toolbar .tb_btn.tb_icon{
+    width:40px;
+    text-align:center;
+    padding:0;
+}
+.wancg_slide_pages{
+    padding-top:70px;
+    width:100%;
+}
+.wancg_page{
+    width:100%;
+    text-align:center;
+    margin:0 auto 10px;
+}
+.wancg_img{
+    max-width:100%;
+    height:auto;
+    display:inline-block;
+    background:#111;
+}
+.wancg_slide.mode_double .wancg_page{
+    width:50%;
+    float:left;
+    box-sizing:border-box;
+    padding:0 6px;
+}
+.wancg_slide.mode_double .wancg_slide_pages:after{
+    content:"";
+    display:block;
+    clear:both;
+}
+.wancg_slide_counter{
+    position:fixed;
+    right:14px;
+    bottom:14px;
+    z-index:999;
+    background:rgba(0,0,0,0.55);
+    color:#fff;
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:12px;
+}
+.wancg_empty{
+    text-align:center;
+    color:#999;
+    padding:50px 0;
+}
+</style>
+
+{mp:photo action="lists" album_id=$album_id order=n_asc num=5000 return=pics}
+<?php
+    $pics = isset($pics)?$pics:array(); 
+    if(!function_exists('wancg01_cmp_name')){
+        function wancg01_cmp_name($a,$b){
+            $an = isset($a['name']) ? $a['name'] : '';
+            $bn = isset($b['name']) ? $b['name'] : '';
+            return strnatcasecmp($an,$bn);
+        }
+    }
+    if(is_array($pics)){
+        @usort($pics,'wancg01_cmp_name');
+    }
+    $total_pics = is_array($pics)?count($pics):0;
+?>
+
+<div class="wancg_slide">
+    <div class="wancg_slide_toolbar">
+        <a class="tb_btn" href="{$refer}">&lt; 返回</a>
+        <button class="tb_btn" id="tbAuto">自動：關</button>
+        <button class="tb_btn" id="tbFit">自適應</button>
+        <button class="tb_btn tb_icon" id="tbSetting" title="設定">⚙</button>
+        <button class="tb_btn" id="tbModeScroll">下拉</button>
+        <button class="tb_btn" id="tbModeSingle">單頁</button>
+        <button class="tb_btn" id="tbModeDouble">雙頁</button>
+        <div class="clear"></div>
+    </div>
+
+    <div class="wancg_slide_pages" id="pages">
+        {if $pics}
+            {loop $pics $k $p}
+            <div class="wancg_page" data-idx="{php echo $k+1;}">
+                <img class="wancg_img" src="{img $p['path']}" alt="page-{php echo $k+1;}" loading="lazy" />
+            </div>
+            {/loop}
+        {else}
+            <div class="wancg_empty">暫無內容</div>
+        {/if}
+    </div>
+
+    <div class="wancg_slide_counter" id="pageCounter">1/{$total_pics}</div>
+</div>
+
+<script type="text/javascript">
+(function(){
+    var total = parseInt("{$total_pics}",10) || 0;
+    var pages = document.getElementById('pages');
+    var counter = document.getElementById('pageCounter');
+    var autoBtn = document.getElementById('tbAuto');
+    var fitBtn = document.getElementById('tbFit');
+    var modeScrollBtn = document.getElementById('tbModeScroll');
+    var modeSingleBtn = document.getElementById('tbModeSingle');
+    var modeDoubleBtn = document.getElementById('tbModeDouble');
+
+    var state = {
+        mode: 'scroll',
+        fit: true,
+        auto: false,
+        idx: 1,
+        timer: null,
+        interval: 2500
+    };
+
+    function setCounter(i){
+        if(!counter) return;
+        if(total <= 0){ counter.innerHTML = '0/0'; return; }
+        if(state.mode === 'double'){
+            var nextPage = Math.min(i + 1, total);
+            counter.innerHTML = i + '-' + nextPage + '/' + total;
+        } else {
+            counter.innerHTML = i + '/' + total;
+        }
+    }
+
+    function applyMode(){
+        var root = document.querySelector('.wancg_slide');
+        if(!root) return;
+        root.classList.remove('mode_scroll','mode_single','mode_double');
+        root.classList.add('mode_' + state.mode);
+        
+        var nodes = pages ? pages.querySelectorAll('.wancg_page') : [];
+        
+        if(state.mode === 'single'){
+            for(var i=0;i<nodes.length;i++){
+                var pageNum = parseInt(nodes[i].getAttribute('data-idx'),10);
+                nodes[i].style.display = (pageNum === state.idx) ? 'block' : 'none';
+                nodes[i].style.width = '100%';
+                nodes[i].style.float = 'none';
+            }
+            window.scrollTo(0,0);
+        } else if(state.mode === 'double'){
+            for(var j=0;j<nodes.length;j++){
+                var pageNum2 = parseInt(nodes[j].getAttribute('data-idx'),10);
+                var show = (pageNum2 === state.idx || pageNum2 === state.idx + 1);
+                nodes[j].style.display = show ? 'block' : 'none';
+                nodes[j].style.width = '50%';
+                nodes[j].style.float = 'left';
+            }
+            window.scrollTo(0,0);
+        } else {
+            for(var k=0;k<nodes.length;k++){
+                nodes[k].style.display = 'block';
+                nodes[k].style.width = '100%';
+                nodes[k].style.float = 'none';
+            }
+        }
+        
+        setCounter(state.idx);
+    }
+
+    function applyFit(){
+        var root = document.querySelector('.wancg_slide');
+        if(!root) return;
+        if(state.fit){
+            root.classList.add('mode_fit');
+        }else{
+            root.classList.remove('mode_fit');
+        }
+        if(fitBtn){
+            fitBtn.classList.toggle('active', state.fit);
+        }
+    }
+
+    function gotoIdx(i){
+        if(total<=0) return;
+        if(i<1) i=1;
+        
+        if(state.mode === 'double'){
+            if(i > total - 1) i = total - 1;
+            if(i < 1) i = 1;
+        } else {
+            if(i > total) i = total;
+        }
+        
+        state.idx = i;
+        
+        if(state.mode === 'single' || state.mode === 'double'){
+            applyMode();
+        } else {
+            var el = pages.querySelector('.wancg_page[data-idx="'+i+'"]');
+            if(el){ 
+                el.scrollIntoView({block:'start', behavior:'smooth'}); 
+            }
+            setCounter(i);
+        }
+    }
+
+    function setAuto(on){
+        state.auto = !!on;
+        if(autoBtn){
+            autoBtn.innerHTML = '自動：' + (state.auto ? '開' : '關');
+            autoBtn.classList.toggle('active', state.auto);
+        }
+        if(state.timer){
+            clearInterval(state.timer);
+            state.timer = null;
+        }
+        if(state.auto){
+            state.timer = setInterval(function(){
+                if(total<=0) return;
+                var next = state.idx + 1;
+                
+                if(state.mode === 'double'){
+                    next = state.idx + 2;
+                    if(next >= total) next = 1;
+                } else {
+                    if(next > total) next = 1;
+                }
+                
+                gotoIdx(next);
+            }, state.interval);
+        }
+    }
+
+    function bindScroll(){
+        if(!pages || total<=0) return;
+        var ticking = false;
+        window.addEventListener('scroll', function(){
+            if(state.mode !== 'scroll') return;
+            if(ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function(){
+                ticking = false;
+                var els = pages.querySelectorAll('.wancg_page');
+                var best = 1;
+                var bestDist = 1e9;
+                for(var i=0;i<els.length;i++){
+                    var r = els[i].getBoundingClientRect();
+                    var dist = Math.abs(r.top - 60);
+                    if(dist < bestDist){
+                        bestDist = dist;
+                        best = parseInt(els[i].getAttribute('data-idx'),10) || 1;
+                    }
+                }
+                state.idx = best;
+                setCounter(best);
+            });
+        }, {passive:true});
+    }
+
+    window.addEventListener('keydown', function(e){
+        if(total<=0) return;
+        if(e.key === 'ArrowLeft'){
+            var prev = state.idx - 1;
+            if(state.mode === 'double') prev = state.idx - 2;
+            gotoIdx(prev);
+        }else if(e.key === 'ArrowRight'){
+            var next = state.idx + 1;
+            if(state.mode === 'double') next = state.idx + 2;
+            gotoIdx(next);
+        }
+    });
+
+    if(modeScrollBtn) {
+        modeScrollBtn.onclick = function(){ 
+            state.mode='scroll'; 
+            applyMode(); 
+        };
+    }
+    if(modeSingleBtn) {
+        modeSingleBtn.onclick = function(){ 
+            state.mode='single'; 
+            applyMode(); 
+        };
+    }
+    if(modeDoubleBtn) {
+        modeDoubleBtn.onclick = function(){ 
+            state.mode='double'; 
+            if(state.idx % 2 === 0) state.idx--;
+            applyMode(); 
+        };
+    }
+    if(fitBtn) {
+        fitBtn.onclick = function(){ 
+            state.fit = !state.fit; 
+            applyFit(); 
+        };
+    }
+    if(autoBtn) {
+        autoBtn.onclick = function(){ 
+            setAuto(!state.auto); 
+        };
+    }
+
+    // 初始化
+    state.mode = 'scroll';
+    state.fit = true;
+    applyFit();
+    applyMode();
+    bindScroll();
+    
+    if(fitBtn) fitBtn.classList.add('active');
+})();
+</script>
+
+{/mp:photo}
+</body>
+</html>

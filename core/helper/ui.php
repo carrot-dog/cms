@@ -44,9 +44,9 @@ function ajax_box( $content , $title = '', $close_time = 0 , $forward = '' , $di
 function get_sort_list($setting,$type,$default=''){
     $setting_mdl =& loader::model('setting');
     if($type=='album'){
-        $default = $setting_mdl->get_conf('display.album_sort_default','ct_desc');
+        $default = $setting_mdl->get_conf('display.album_sort_default','id_desc');
     }else{
-        $default = $setting_mdl->get_conf('display.photo_sort_default','tu_desc');
+        $default = $setting_mdl->get_conf('display.photo_sort_default','idx_asc');
     }
     $sort = isset($_COOKIE['Mpic_sortset_'.$type])?$_COOKIE['Mpic_sortset_'.$type]:$default;
     $menu_data = array();

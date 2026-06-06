@@ -73,8 +73,14 @@ class photo_mdl extends modelfactory{
             case 'n_desc':
                 $str = 'name desc,id desc';
                 break;
+            case 'idx_asc':
+                $str = 'CAST(SUBSTRING_INDEX(name, "_", 1) AS UNSIGNED) ASC, id ASC';
+                break;
+            case 'idx_desc':
+                $str = 'CAST(SUBSTRING_INDEX(name, "_", 1) AS UNSIGNED) DESC, id DESC';
+                break;
             default:
-                if(preg_match('/[0-9a-z\-_]\s+(asc|desc)/is',$sort)){
+                if(preg_match('/^[0-9a-z\-_]+\s+(asc|desc)$/is',$sort)){
                     $str = $sort;
                 }else{
                     $str = $this->default_order;
@@ -254,10 +260,10 @@ class photo_mdl extends modelfactory{
                 $filepath = $photo_info['path'];
                 $thumbpath = $photo_info['thumb'];
             } else {
-                $use_old_img_name = $setting->get_conf('upload.use_old_imgname',false);
-                //如果文件名是只包含数字
-                if($use_old_img_name && file_en_name($filepure)){
-                    //如果存在此图片，则生成唯一的名字
+                $use_old_img_name = $setting->get_conf('upload.use_old_imgname', true);
+                // 保留上传文件名
+                if($use_old_img_name){
+                    // 如果存在此图片，则生成唯一的名字
                     $filepath = $media_dirname.'/'.$filepure.'.'.$fileext;
                     $count = 1;
                     while(file_exists($filepath)){
@@ -268,11 +274,22 @@ class photo_mdl extends modelfactory{
                     $filepath = $media_dirname.'/'.$key.'.'.$fileext;
                 }
 
-                $thumbpath = $thumb_dirname.'/'.$key.'.'.$fileext;
+                // 缩略图文件名与原图保持一致
+                $thumb_name = basename($filepath);
+                $thumbpath = $thumb_dirname.'/'.$thumb_name;
             }
             
             $arr['width'] = $imglib->getWidth();
             $arr['height'] = $imglib->getHeight();
+            
+            // 图片宽度大于2560时，等比压缩到2560并保存回临时文件
+            if($arr['width'] > 2560){
+                $imglib->resizeScale(2560, 99999);
+                $arr['width'] = $imglib->getWidth();
+                $arr['height'] = $imglib->getHeight();
+                $imglib->save($tmpfile);
+            }
+            
             if( $fileext == 'jpg'){
                 $exif = $exiflib->get_exif($tmpfile);
                 if($exif){
@@ -298,8 +315,8 @@ class photo_mdl extends modelfactory{
             }
             
             //设置水印前生成缩略图 
-            $thumb_width = $setting->get_conf('upload.thumb_width',180);
-            $thumb_height = $setting->get_conf('upload.thumb_height',180);
+            $thumb_width = $setting->get_conf('upload.thumb_width',400);
+            $thumb_height = $setting->get_conf('upload.thumb_height',400);
             
             if($arr['width'] > $thumb_width || $arr['height'] > $thumb_height){
                 if($setting->get_conf('upload.enable_thumb_cut',false)){
@@ -407,8 +424,8 @@ class photo_mdl extends modelfactory{
         
         
         $setting =& Loader::model('setting');
-        $thumb_width = $setting->get_conf('upload.thumb_width',180);
-        $thumb_height = $setting->get_conf('upload.thumb_height',180);
+        $thumb_width = $setting->get_conf('upload.thumb_width',400);
+        $thumb_height = $setting->get_conf('upload.thumb_height',400);
         if($data['width'] > $thumb_width || $data['height'] > $thumb_height){
             if($setting->get_conf('upload.enable_thumb_cut',false)){
                 $imglib->resizeCut($thumb_width,$resizeCut);//裁剪

@@ -45,6 +45,14 @@ class album_mdl extends modelfactory{
     
     function _sort($sort){
         switch($sort){
+            case 'id_asc':
+                $str = 'id asc';
+                break;
+            case 'id_desc':
+            case '':
+            case null:
+                $str = 'id desc';
+                break;
             case 'ct_asc':
                 $str = 'create_time asc';
                 break;
@@ -64,7 +72,7 @@ class album_mdl extends modelfactory{
                 $str = 'photos_num desc';
                 break;
             default:
-                if(preg_match('/[0-9a-z\-_]\s+(asc|desc)/is',$sort)){
+                if(preg_match('/^[0-9a-z\-_]+\s+(asc|desc)$/is',$sort)){
                     $str = $sort;
                 }else{
                     $str = $this->default_order;
