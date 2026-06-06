@@ -1,0 +1,539 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		<title>
+			紳士漫畫-專註分享漢化本子&#124;邪惡漫畫
+		</title>
+		<meta name="keywords" content="同人誌,雜誌單篇,單行本" />
+		<meta name="description" content="紳士漫畫是壹個專註分享漢化本子的邪惡漫畫站" />
+		<meta name="generator" content="MeiuPic 2.2.0" />
+		<link rel="alternate" title="紳士漫畫-專註分享漢化本子&#124;邪惡漫畫" href="/feed.html"
+		type="application/rss+xml" />
+		<meta name="juicyads-site-verification" content="6f600f85076c1d004ed57d309516734e">
+		<link rel="shortcut icon" href="{$base_path}favicon.ico" type="image/x-icon" />
+        <link rel="stylesheet" type="text/css" href="/meiu/themes/weitu/images/main.css" />
+        <link rel="stylesheet" type="text/css" href="/meiu/themes/weitu/images/style.css" />
+		<style>
+			#instantclick-bar{background:#d22;} .title_sort { padding: 20px 0px 10px
+			0px; line-height: 30px; background: url(/meiu/themes/weitu/images/hr.png) 0
+			bottom repeat-x; } .title_h2 { color: #333333; font-size: 24px; font-weight:
+			normal; display: inline-block; } .title_h2 em { color: #4791D0; font-size:
+			20px; font-style: normal; } .header, .title_sort, .bodywrap { max-width:
+			1170px; margin-left: auto; margin-right: auto; } .gallary_wrap li.li {
+			float: left; width: 195px; background: bottom repeat-x; padding: 15px 0;
+			height: 300px; } .grid .pic_box img { vertical-align: bottom; border: 1px
+			solid #ccc; height: auto; width: 180px; border-radius: 5px; box-shadow:
+			0px 5px 5px -10px #5E5E5E; } .grid .info .title { width: 175px; max-height:
+			40px;} .r { display: inline-block; line-height: 30px; font-size: 16px;
+			bottom: 0; color: #828282; float: right;}
+		</style>
+		<script src="/meiu/themes/weitu/images/jquery-1.10.2.min.js" data-no-instant></script>
+		</script>
+		<script src="/meiu/themes/weitu/images/jquery.lazyload.min.js"
+		type="application/javascript">
+		</script>
+		<script type="text/javascript">
+			$(function() {
+				$("img").lazyload({
+					placeholder: "loading.jpg",
+					effect: "fadeIn"
+				});
+			});
+		</script>
+		<script type="text/javascript">
+			jQuery(document).ready(function() {
+				jQuery(".nav ul li").hover(function() {
+					jQuery(this).children(".drop_dwon").slideDown(200);
+					jQuery(this).children(".nav ul li a").attr("id", "currlayout")
+				},
+				function() {
+					jQuery(this).children(".drop_dwon").slideUp(100);
+					jQuery(this).children(".nav ul li a").attr("id", "")
+				});
+			});
+		</script>
+		<script type="text/javascript">
+			$(document).ready(function() {
+				var couplet = $("div.couplet");
+				var couplet_close = $("a.couplet_close");
+				var screen_w = screen.width;
+				if (screen_w > 1200) {
+					couplet.show();
+				}
+				$(window).scroll(function() {
+					var scrollTop = $(window).scrollTop();
+					couplet.stop().animate({
+						top: scrollTop + 260
+					});
+				});
+				couplet_close.click(function() {
+					$(this).parent().hide();
+					return false;
+				});
+			});
+		</script>
+	</head>
+	<body>
+		{$page_head}
+		<div id="header">
+			<div class="header cc">
+				<a href="{$base_path}" class="logo hidden-phone">
+					<img src="/meiu/themes/weitu/images/qq.png"
+					alt="{$site_name}" class="png" />
+				</a>
+				<div class="nav" id="tabs">
+					<ul id="album_tabs" style="z-index:999;position:relative;">
+						<li>
+							<a href="/">
+								首頁
+							</a>
+						</li>
+						<li>
+							<a href="/meiu/?ctl=albums&cate=1">
+								更新
+							</a>
+						</li>
+						<li>
+							<a href="/meiu/?ctl=albums&cate=2">
+								同人誌
+							</a>
+							<div class="drop_dwon" id="drop">
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=5">
+										漢化
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=6">
+										日語
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=7">
+										English
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=8">
+										CG畫集
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=9">
+										AI圖集
+									</a>
+								</div>
+        						<div class="onemenulayout visible-desktop">
+        							<a href="/meiu/?ctl=albums&cate=20">
+        								3D漫畫
+        							</a>
+        						</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=11">
+										Cosplay
+									</a>
+								</div>
+							</div>
+						</li>
+						<li>
+							<a href="/meiu/?ctl=albums&cate=12">
+								單行本
+							</a>
+							<div class="drop_dwon" id="drop">
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=13">
+										漢化
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=14">
+										日語
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=15">
+										English
+									</a>
+								</div>
+							</div>
+						</li>
+						<li>
+							<a href="/meiu/?ctl=albums&cate=16">
+								雜誌&短篇
+							</a>
+							<div class="drop_dwon" id="drop">
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=17">
+										漢化
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=18">
+										日語
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/meiu/?ctl=albums&cate=19">
+										English
+									</a>
+								</div>
+							</div>
+						</li>
+						<li>
+							<a href="/albums-index-cate-19.html">
+								韓漫
+							</a>
+							<div class="drop_dwon" id="drop">
+								<div class="onemenulayout visible-desktop">
+									<a href="/albums-index-cate-20.html">
+										漢化
+									</a>
+								</div>
+								<div class="onemenulayout visible-desktop">
+									<a href="/albums-index-cate-21.html">
+										其他
+									</a>
+								</div>
+							</div>
+						</li>
+						<li>
+							<a href="/albums-favorite_ranking.html">
+								排行
+							</a>
+						</li>
+						<li>
+							<a href="https://wnbbs.cc/">
+								論壇
+							</a>
+						</li>
+						<li>
+							<a href="https://www.miss001.com/home?inviteCode=972E602D">
+								AI女神
+							</a>
+						</li>
+					</ul>
+				</div>
+				<div id="settings_person" class="visible-desktop">
+					{$user_status}
+				</div>
+			</div>
+		</div>
+		<div id="head_notify">
+			{if $update_info['return'] == 'new'} {lang new_update_available|`$update_info['version']`|`$update_info['pubdate']`}
+			<a href="{link ctl=update act=core version=$update_info['version']}">
+				{lang update_immediately}
+			</a>
+			{lang or}
+			<a href="{$update_info['package']}">
+				{lang update_manually}
+			</a>
+			{/if}
+		</div>
+		<div class="title_sort" class="cc">
+{$ad2}
+			<div class="title_h2">
+				最新
+				<em>
+					更新
+				</em>
+			</div>
+			<div class="r">
+				<a href="/albums.html" title="最新更新">
+					更多&gt;&gt;
+				</a>
+			</div>
+		</div>
+		<div class="bodywrap" class="cc">
+			<div class="grid">
+				<div class="gallary_wrap">
+					<ul class="cc">
+						{mp:album action="lists" order=ct_desc type=0 num=6 cache=300} {if $data}
+						{loop $data $album}
+						<li class="li gallary_item">
+							<div class="pic_box">
+								{if $album['cover_id']} {mp:photo action="load" id=$album['cover_id']
+								return=photo}
+								<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+									<img alt="{$album['name']}" src="{img $photo['thumb']}">
+									{else}{/if}
+								</a>
+								{/mp}
+							</div>
+							<div class="info">
+								<div class="title">
+									<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+										{$album['name']}
+									</a>
+								</div>
+								<div class="info_col">
+									{echo date('Y-m-d',$album['create_time'])}, {lang photos_num|`$album['photos_num']`}
+								</div>
+						</li>
+						{/loop} {else} {lang no_records} {/if} {/mp}
+					</ul>
+					</div>
+				</div>
+			</div>
+			<div class="title_sort" class="cc">
+				<div class="title_h2">
+					同人誌
+					<em>
+						CG畫集
+					</em>
+				</div>
+				<div class="r">
+					<a href="/albums-index-cate-5.html" title="同人誌&CG畫集">
+						更多&gt;&gt;
+					</a>
+				</div>
+			</div>
+			<div class="bodywrap" class="cc">
+				<div class="grid">
+					<div class="gallary_wrap">
+						<ul class="cc">
+							{mp:album action="lists" cate_id=5 order=ct_desc type=0 num=12 cache=300}
+							{if $data} {loop $data $album}
+							<li class="li gallary_item">
+								<div class="pic_box">
+									{if $album['cover_id']} {mp:photo action="load" id=$album['cover_id']
+									return=photo}
+									<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+										<img alt="{$album['name']}" src="{img $photo['thumb']}">
+										{else}{/if}
+									</a>
+									{/mp}
+								</div>
+								<div class="info">
+									<div class="title">
+										<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+											{$album['name']}
+										</a>
+									</div>
+									<div class="info_col">
+										{echo date('Y-m-d',$album['create_time'])}, {lang photos_num|`$album['photos_num']`}
+									</div>
+							</li>
+							{/loop} {else} {lang no_records} {/if} {/mp}
+						</ul>
+						</div>
+					</div>
+				</div>
+				<div class="title_sort" class="cc">
+					<div>
+						<script type="text/javascript" data-cfasync="false" async src="https://adserver.juicyads.com/js/jads.js">
+						</script>
+						<ins id="634885" data-width="728" data-height="102">
+						</ins>
+						<script type="text/javascript" data-cfasync="false" async>
+							(adsbyjuicy = window.adsbyjuicy || []).push({
+								'adzone': 634885
+							});
+						</script>
+					</div>
+					<div class="title_h2">
+						單行
+						<em>
+							漫畫
+						</em>
+					</div>
+					<div class="r">
+						<a href="/albums-index-cate-6.html" title="單行本">
+							更多&gt;&gt;
+						</a>
+					</div>
+				</div>
+				<div class="bodywrap" class="cc">
+					<div class="grid">
+						<div class="gallary_wrap">
+							<ul class="cc">
+								{mp:album action="lists" cate_id=6 order=ct_desc type=0 num=12 cache=300}
+								{if $data} {loop $data $album}
+								<li class="li gallary_item">
+									<div class="pic_box">
+										{if $album['cover_id']} {mp:photo action="load" id=$album['cover_id']
+										return=photo}
+										<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+											<img alt="{$album['name']}" src="{img $photo['thumb']}">
+											{else}{/if}
+										</a>
+										{/mp}
+									</div>
+									<div class="info">
+										<div class="title">
+											<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+												{$album['name']}
+											</a>
+										</div>
+										<div class="info_col">
+											{echo date('Y-m-d',$album['create_time'])}, {lang photos_num|`$album['photos_num']`}
+										</div>
+								</li>
+								{/loop} {else} {lang no_records} {/if} {/mp}
+							</ul>
+							</div>
+						</div>
+					</div>
+					<div class="title_sort" class="cc">
+						<div class="title_h2">
+							雜誌
+							<em>
+								短篇
+							</em>
+						</div>
+						<div class="r">
+							<a href="/albums-index-cate-7.html" title="雜誌&短篇">
+								更多&gt;&gt;
+							</a>
+						</div>
+					</div>
+					<div class="bodywrap" class="cc">
+						<div class="grid">
+							<div class="gallary_wrap">
+								<ul class="cc">
+									{mp:album action="lists" cate_id=7 order=ct_desc type=0 num=12 cache=300}
+									{if $data} {loop $data $album}
+									<li class="li gallary_item">
+										<div class="pic_box">
+											{if $album['cover_id']} {mp:photo action="load" id=$album['cover_id']
+											return=photo}
+											<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+												<img alt="{$album['name']}" src="{img $photo['thumb']}">
+												{else}{/if}
+											</a>
+											{/mp}
+										</div>
+										<div class="info">
+											<div class="title">
+												<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+													{$album['name']}
+												</a>
+											</div>
+											<div class="info_col">
+												{echo date('Y-m-d',$album['create_time'])}, {lang photos_num|`$album['photos_num']`}
+											</div>
+									</li>
+									{/loop} {else} {lang no_records} {/if} {/mp}
+								</ul>
+								</div>
+							</div>
+						</div>
+						<div class="title_sort" class="cc">
+							<div class="title_h2">
+								韓國
+								<em>
+									漫畫
+								</em>
+							</div>
+							<div class="r">
+								<a href="/albums-index-cate-19.html" title="韓漫">
+									更多&gt;&gt;
+								</a>
+							</div>
+						</div>
+						<div class="bodywrap" class="cc">
+							<div class="grid">
+								<div class="gallary_wrap">
+									<ul class="cc">
+										{mp:album action="lists" cate_id=19 order=ct_desc type=0 num=12 cache=300}
+										{if $data} {loop $data $album}
+										<li class="li gallary_item">
+											<div class="pic_box">
+												{if $album['cover_id']} {mp:photo action="load" id=$album['cover_id']
+												return=photo}
+												<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+													<img alt="{$album['name']}" src="{img $photo['thumb']}">
+													{else}{/if}
+												</a>
+												{/mp}
+											</div>
+											<div class="info">
+												<div class="title">
+													<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+														{$album['name']}
+													</a>
+												</div>
+												<div class="info_col">
+													{echo date('Y-m-d',$album['create_time'])}, {lang photos_num|`$album['photos_num']`}
+												</div>
+										</li>
+										{/loop} {else} {lang no_records} {/if} {/mp}
+									</ul>
+									</div>
+								</div>
+							</div>
+							<div class="title_sort" class="cc">
+								<div class="title_h2">
+									Cosplay
+									<em>
+										寫真
+									</em>
+								</div>
+								<div class="r">
+									<a href="/albums-index-cate-3.html" title="Cosplay&寫真集">
+										更多&gt;&gt;
+									</a>
+								</div>
+							</div>
+							<div class="bodywrap" class="cc">
+								<div class="grid">
+									<div class="gallary_wrap">
+										<ul class="cc">
+											{mp:album action="lists" cate_id=3 order=ct_desc type=0 num=12 cache=300}
+											{if $data} {loop $data $album}
+											<li class="li gallary_item">
+												<div class="pic_box">
+													{if $album['cover_id']} {mp:photo action="load" id=$album['cover_id']
+													return=photo}
+													<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+														<img alt="{$album['name']}" src="{img $photo['thumb']}">
+														{else}{/if}
+													</a>
+													{/mp}
+												</div>
+												<div class="info">
+													<div class="title">
+														<a href="{link ctl=photos act=index aid=$album['id']}" title="{$album['name']}">
+															{$album['name']}
+														</a>
+													</div>
+													<div class="info_col">
+														{echo date('Y-m-d',$album['create_time'])}, {lang photos_num|`$album['photos_num']`}
+													</div>
+											</li>
+											{/loop} {else} {lang no_records} {/if} {/mp}
+										</ul>
+										</div>
+									</div>
+								</div>
+								<div class="footer wrap">
+									<script src="/meiu/statics/js/common.js" type="text/javascript">
+									</script>
+									<script src="/meiu/statics/js/admin.js" type="text/javascript">
+									</script>
+									Powered by
+									<a href="http://www.wnacg.com/" target="_blank">
+										紳士漫畫
+									</a>
+									Copyright@ 2011 - 2025 聯繫郵箱 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b6c5ded3d8c5dedfd7d5d1f6d1dbd7dfda98d5d9db">[email&#160;protected]</a>
+									  <!-- Yandex.Metrika counter -->
+<script data-cfasync="false" src="/meiu/themes/weitu/email-decode.min.js"></script><script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(88763966, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/88763966" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+								</div>
+	</body>
+
+</html>
